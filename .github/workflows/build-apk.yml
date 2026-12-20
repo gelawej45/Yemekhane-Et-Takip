@@ -33,6 +33,7 @@ jobs:
           if [ -f icon.png ]; then cp icon.png assets/icon.png; npx @capacitor/assets generate --android; fi
           npx cap sync android
 
+      - name: APK Derle (Debug)
         working-directory: android
         run: |
           chmod +x gradlew
