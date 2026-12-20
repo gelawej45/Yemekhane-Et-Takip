@@ -7,19 +7,22 @@
   <style>
     :root {
       --bg: #050a12;
-      --card: rgba(13, 23, 38, 0.85);
+      --card: rgba(13, 23, 38, 0.88);
       --line: rgba(56, 189, 248, 0.22);
       --text: #eef6ff;
       --muted: #8ea6c2;
       --cyan: #22d3ee;
+      --green: #4ade80;
+      --red: #f87171;
+      --amber: #fbbf24;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 25%, #0c2238 0%, var(--bg) 60%);
+      background: radial-gradient(circle at 50% 20%, #0c2238 0%, var(--bg) 62%);
       color: var(--text);
-      padding: 16px;
+      padding: 14px 14px 40px;
     }
     .wrap { max-width: 440px; margin: 0 auto; display: grid; gap: 14px; }
     .card {
@@ -37,14 +40,16 @@
       display: grid; place-items: center; font-size: 20px;
     }
     .badge {
+      background: rgba(34,211,238,0.08);
       border: 1px solid var(--cyan); color: var(--cyan);
-      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+      padding: 7px 14px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+      cursor: pointer;
     }
-    .orbital-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-bottom: 10px; }
+    .orbital-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-bottom: 8px; }
     .orbital {
       position: relative;
-      width: 300px; height: 300px;
-      margin: 6px auto 12px;
+      width: 296px; height: 296px;
+      margin: 4px auto 12px;
       border-radius: 50%;
       border: 1px dashed rgba(34,211,238,0.22);
       display: flex; align-items: center; justify-content: center;
@@ -52,37 +57,38 @@
     .orbital::before {
       content: "";
       position: absolute;
-      width: 190px; height: 190px;
+      width: 186px; height: 186px;
       border-radius: 50%;
       border: 1px solid rgba(34,211,238,0.16);
     }
     .beam {
       position: absolute;
       left: 50%; top: 50%;
-      width: 115px; height: 2px;
+      width: 112px; height: 2px;
       transform-origin: 0% 50%;
-      background: linear-gradient(90deg, rgba(34,211,238,0.9), rgba(34,211,238,0));
+      background: linear-gradient(90deg, rgba(34,211,238,0.95), rgba(34,211,238,0));
       transition: transform 0.35s cubic-bezier(.22,.61,.36,1);
       pointer-events: none;
     }
     .core {
       position: relative; z-index: 2;
-      width: 74px; height: 74px; border-radius: 50%;
+      width: 70px; height: 70px; border-radius: 50%;
       background: radial-gradient(circle, #10324f 0%, #071423 75%);
       border: 2px solid var(--cyan);
       box-shadow: 0 0 24px rgba(34,211,238,0.35);
       display: grid; place-items: center;
       color: var(--cyan); font-size: 24px; font-weight: 700;
+      cursor: pointer;
     }
     .node {
       position: absolute; z-index: 3;
-      width: 64px; text-align: center;
+      width: 66px; text-align: center;
       background: none; border: none; color: var(--text);
       padding: 0; cursor: pointer;
       transform: translate(-50%, -50%);
     }
     .node-circle {
-      width: 46px; height: 46px; margin: 0 auto 4px;
+      width: 44px; height: 44px; margin: 0 auto 4px;
       border-radius: 50%;
       background: #0b1829;
       border: 1.5px solid rgba(148,163,184,0.35);
@@ -105,6 +111,7 @@
       background: rgba(34,211,238,0.08);
       border: 1px solid rgba(34,211,238,0.28);
       font-size: 12px;
+      color: var(--text);
     }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .stat { background: rgba(8,16,28,0.8); border: 1px solid rgba(148,163,184,0.16); border-radius: 14px; padding: 12px; }
@@ -117,6 +124,57 @@
     }
     .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .pill { font-size: 11px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+    .form { display: grid; gap: 10px; margin-top: 12px; }
+    label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      background: #071220; border: 1px solid rgba(148,163,184,0.28);
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    .btn {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #06b6d4, #0284c7);
+      color: #03111c; font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+    .btn-ghost {
+      width: 100%; padding: 10px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+      color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .btn-danger {
+      width: 100%; padding: 10px; border-radius: 12px;
+      background: rgba(248,113,113,0.14); border: 1px solid rgba(248,113,113,0.4);
+      color: var(--red); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .list { display: grid; gap: 8px; margin-top: 10px; max-height: 280px; overflow-y: auto; }
+    .item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(8,16,28,0.8); border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 12px; padding: 10px 12px; font-size: 13px;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+      background: #0e243d; border: 1px solid var(--cyan); color: var(--text);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45); display: none; z-index: 99;
+    }
+    .drawer {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 50;
+      display: none; justify-content: flex-end;
+    }
+    .drawer.open { display: flex; }
+    .drawer-panel {
+      width: 260px; background: #07111e; border-left: 1px solid var(--line);
+      padding: 20px 14px; display: grid; gap: 8px; align-content: start;
+    }
+    .drawer-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px; border-radius: 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid transparent;
+      color: var(--text); font-size: 14px; cursor: pointer; text-align: left;
+    }
+    .drawer-item.active { border-color: var(--cyan); background: rgba(34,211,238,0.12); color: var(--cyan); }
   </style>
 </head>
 <body>
@@ -129,7 +187,7 @@
           <div class="muted">Et Takip &amp; Stok · Batman Yemekhane</div>
         </div>
       </div>
-      <div class="badge">MENÜ</div>
+      <button class="badge" onclick="toggleDrawer(true)">MENÜ</button>
     </div>
 
     <div class="card">
@@ -139,62 +197,255 @@
       </div>
       <div class="orbital" id="orbital">
         <div class="beam" id="beam"></div>
-        <div class="core">✦</div>
+        <button class="core" onclick="selectModule(0)" title="Panele Dön">✦</button>
       </div>
       <div class="status-pill" id="statusPill">✦ Panel — Özet · Stok Durumu</div>
     </div>
 
-    <div class="card">
-      <div class="muted">DEPO ÖZETİ</div>
-      <div style="font-size:28px;font-weight:700;margin-top:2px;">830 kg</div>
-      <div class="muted">1.610 kg kapasite · %52 Dolu</div>
-      <div class="pills">
-        <div class="pill" style="color:#4ade80;">Bugün Giriş: +142 kg</div>
-        <div class="pill" style="color:#f87171;">Çıkış: -85 kg</div>
-        <div class="pill" style="color:#fbbf24;">Fire: %3,2</div>
-      </div>
-      <div class="grid">
-        <div class="stat"><div class="muted">Dana</div><div class="val" style="color:#38bdf8;">184 kg</div><div class="muted">≈ 42 gün yeter</div></div>
-        <div class="stat"><div class="muted">Kuzu</div><div class="val" style="color:#fbbf24;">96 kg</div><div class="muted">≈ 24 gün yeter</div></div>
-        <div class="stat"><div class="muted">Piliç Baget</div><div class="val" style="color:#fb923c;">41 kg</div><div class="muted">Orta seviye</div></div>
-        <div class="stat"><div class="muted">Piliç Kanat</div><div class="val" style="color:#f87171;">12 kg</div><div class="muted">Kritik seviye</div></div>
-      </div>
-      <div class="alert">🔔 Akıllı Uyarı: Piliç Kanat kritik stok seviyesinde!</div>
-    </div>
+    <div class="card" id="view"></div>
   </div>
 
+  <div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)">
+    <div class="drawer-panel" id="drawerList"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
+    const defaultData = {
+      capacity: 1610,
+      stocks: [
+        { id: "dana", name: "Dana", kg: 184, min: 60, daily: 4.4, color: "#38bdf8" },
+        { id: "kuzu", name: "Kuzu", kg: 96, min: 40, daily: 4.0, color: "#fbbf24" },
+        { id: "baget", name: "Piliç Baget", kg: 41, min: 50, daily: 6.5, color: "#fb923c" },
+        { id: "kanat", name: "Piliç Kanat", kg: 12, min: 30, daily: 5.0, color: "#f87171" },
+        { id: "bonfile", name: "Bonfile Derisiz", kg: 0, min: 20, daily: 3.0, color: "#c084fc" }
+      ],
+      logs: [
+        { date: "20.12.2026 09:15", type: "in", item: "Dana", kg: 142, note: "Haftalık teslimat" },
+        { date: "20.12.2026 11:30", type: "out", item: "Piliç Baget", kg: 85, note: "Öğle yemeği servisi" }
+      ],
+      waybills: [
+        { no: "IRS-2026-104", firm: "Batman Et Tedarik", item: "Dana", kg: 142, date: "20.12.2026" }
+      ],
+      plans: [
+        { day: "Pazartesi", item: "Dana", kg: 45, meal: "Tas Kebabı" },
+        { day: "Salı", item: "Piliç Baget", kg: 55, meal: "Fırın Baget" }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem("yhProOrbital") || "null") || defaultData;
+    function saveState() { localStorage.setItem("yhProOrbital", JSON.stringify(state)); }
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2200);
+    }
+
     const modules = [
-      { name: "Panel", icon: "📊", desc: "Özet · Stok Durumu" },
-      { name: "Mal Kabul", icon: "📦", desc: "Giriş Kayıtları" },
-      { name: "Mutfak", icon: "🔎", desc: "Günlük Çıkış" },
-      { name: "İrsaliye", icon: "🧾", desc: "Belge & Fişler" },
-      { name: "Sayım", icon: "⚖️", desc: "Depo Karşılaştırma" },
-      { name: "Planlayıcı", icon: "📅", desc: "Menü & Sipariş" },
-      { name: "Arşiv", icon: "📁", desc: "Geçmiş Hareketler" },
-      { name: "Sistem", icon: "⚙️", desc: "Ayarlar & Yedek" }
+      { id: "panel", name: "Panel", icon: "📊", desc: "Özet · Stok Durumu" },
+      { id: "kabul", name: "Mal Kabul", icon: "📦", desc: "Giriş Kayıtları" },
+      { id: "mutfak", name: "Mutfak", icon: "🔎", desc: "Günlük Çıkış" },
+      { id: "irsaliye", name: "İrsaliye", icon: "🧾", desc: "Belge & Fişler" },
+      { id: "sayim", name: "Sayım", icon: "⚖️", desc: "Depo Karşılaştırma" },
+      { id: "plan", name: "Planlayıcı", icon: "📅", desc: "Menü & Sipariş" },
+      { id: "arsiv", name: "Arşiv", icon: "📁", desc: "Geçmiş Hareketler" },
+      { id: "sistem", name: "Sistem", icon: "⚙️", desc: "Ayarlar & Yedek" }
     ];
+
+    let activeIdx = 0;
     const orbital = document.getElementById("orbital");
     const beam = document.getElementById("beam");
     const pill = document.getElementById("statusPill");
-    const radius = 116, cx = 150, cy = 150;
+    const view = document.getElementById("view");
+    const radius = 114, cx = 148, cy = 148;
 
     modules.forEach((m, i) => {
       const angle = (i * 45 - 90) * (Math.PI / 180);
       const btn = document.createElement("button");
       btn.className = "node" + (i === 0 ? " active" : "");
+      btn.dataset.idx = i;
       btn.style.left = (cx + radius * Math.cos(angle)) + "px";
       btn.style.top = (cy + radius * Math.sin(angle)) + "px";
       btn.innerHTML = `<div class="node-circle">${m.icon}</div><span>${m.name}</span>`;
-      btn.onclick = () => {
-        document.querySelectorAll(".node").forEach(n => n.classList.remove("active"));
-        btn.classList.add("active");
-        beam.style.transform = `rotate(${i * 45 - 90}deg)`;
-        pill.textContent = `✦ ${m.name} — ${m.desc}`;
-      };
+      btn.onclick = () => selectModule(i);
       orbital.appendChild(btn);
     });
+
+    function toggleDrawer(open) {
+      const d = document.getElementById("drawer");
+      if (open) {
+        document.getElementById("drawerList").innerHTML =
+          `<div style="font-weight:700;font-size:15px;margin-bottom:6px;color:var(--cyan);">Yemekhane Pro Menü</div>` +
+          modules.map((m, i) => `<button class="drawer-item ${i===activeIdx?'active':''}" onclick="selectModule(${i});toggleDrawer(false);">${m.icon} <span>${m.name}</span></button>`).join("") +
+          `<button class="btn-ghost" style="margin-top:8px;" onclick="toggleDrawer(false)">Kapat</button>`;
+      }
+      d.classList.toggle("open", open);
+    }
+
+    function selectModule(i) {
+      activeIdx = i;
+      document.querySelectorAll(".node").forEach((n, idx) => n.classList.toggle("active", idx === i));
+      beam.style.transform = `rotate(${i * 45 - 90}deg)`;
+      pill.textContent = `✦ ${modules[i].name} — ${modules[i].desc}`;
+      renderView(modules[i].id);
+    }
+
+    function nowStr() {
+      const d = new Date();
+      return d.toLocaleDateString("tr-TR") + " " + d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function renderView(id) {
+      const total = state.stocks.reduce((s, x) => s + Number(x.kg), 0);
+      const pct = Math.min(100, Math.round((total / state.capacity) * 100));
+      const inSum = state.logs.filter(l => l.type === "in").reduce((s, l) => s + Number(l.kg), 0);
+      const outSum = state.logs.filter(l => l.type === "out").reduce((s, l) => s + Number(l.kg), 0);
+      const critical = state.stocks.filter(s => s.kg <= s.min);
+
+      if (id === "panel") {
+        view.innerHTML = `
+          <div class="muted">DEPO ÖZETİ</div>
+          <div style="font-size:28px;font-weight:700;margin-top:2px;">${total} kg</div>
+          <div class="muted">${state.capacity} kg kapasite · %${pct} Dolu</div>
+          <div class="pills">
+            <div class="pill" style="color:var(--green);">Toplam Giriş: +${inSum} kg</div>
+            <div class="pill" style="color:var(--red);">Çıkış: -${outSum} kg</div>
+            <div class="pill" style="color:var(--amber);">Kritik: ${critical.length} ürün</div>
+          </div>
+          <div class="grid">
+            ${state.stocks.map(s => {
+              const days = s.daily ? Math.round(s.kg / s.daily) : 0;
+              const status = s.kg === 0 ? "Tükendi" : (s.kg <= s.min ? "Kritik seviye" : `≈ ${days} gün yeter`);
+              return `<div class="stat"><div class="muted">${s.name}</div><div class="val" style="color:${s.color};">${s.kg} kg</div><div class="muted">${status}</div></div>`;
+            }).join("")}
+          </div>
+          ${critical.length ? `<div class="alert">🔔 Akıllı Uyarı: ${critical.map(c => c.name).join(", ")} kritik stok seviyesinde!</div>` : `<div class="alert" style="border-color:rgba(74,222,128,0.4);color:#86efac;background:rgba(20,83,45,0.28);">✓ Tüm stok seviyeleri normal.</div>`}
+        `;
+      } else if (id === "kabul") {
+        view.innerHTML = `
+          <div style="font-weight:700;font-size:16px;">📦 Mal Kabul (Stok Girişi)</div>
+          <div class="form">
+            <div><label>Ürün Seç</label><select id="inItem">${state.stocks.map(s => `<option value="${s.id}">${s.name} (Mevcut: ${s.kg} kg)</option>`).join("")}</select></div>
+            <div><label>Miktar (kg)</label><input id="inKg" type="number" step="0.1" placeholder="Örn: 50" /></div>
+            <div><label>Tedarikçi / Not</label><input id="inNote" type="text" placeholder="Örn: Haftalık teslimat" /></div>
+            <button class="btn" onclick="addEntry('in')">Stoka Ekle (+)</button>
+          </div>
+        `;
+      } else if (id === "mutfak") {
+        view.innerHTML = `
+          <div style="font-weight:700;font-size:16px;">🔎 Mutfak (Günlük Çıkış / Fire)</div>
+          <div class="form">
+            <div><label>Ürün Seç</label><select id="outItem">${state.stocks.map(s => `<option value="${s.id}">${s.name} (Mevcut: ${s.kg} kg)</option>`).join("")}</select></div>
+            <div><label>Kullanılan / Fire (kg)</label><input id="outKg" type="number" step="0.1" placeholder="Örn: 18" /></div>
+            <div><label>Açıklama</label><input id="outNote" type="text" placeholder="Örn: Öğle yemeği / Fire" /></div>
+            <button class="btn" style="background:linear-gradient(135deg,#f87171,#dc2626);color:#fff;" onclick="addEntry('out')">Stoktan Düş (-)</button>
+          </div>
+        `;
+      } else if (id === "irsaliye") {
+        view.innerHTML = `
+          <div style="font-weight:700;font-size:16px;">🧾 İrsaliye & Fişler</div>
+          <div class="form">
+            <div><label>İrsaliye No</label><input id="wNo" type="text" value="IRS-2026-${105 + state.waybills.length}" /></div>
+            <div><label>Firma</label><input id="wFirm" type="text" placeholder="Tedarikçi adı" /></div>
+            <div><label>Ürün & Miktar</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><select id="wItem">${state.stocks.map(s => `<option>${s.name}</option>`).join("")}</select><input id="wKg" type="number" placeholder="kg" /></div></div>
+            <button class="btn" onclick="addWaybill()">İrsaliye Kaydet</button>
+          </div>
+          <div class="list">${state.waybills.map(w => `<div class="item"><div><strong>${w.no}</strong><div class="muted">${w.firm} · ${w.date}</div></div><div style="color:var(--cyan);font-weight:700;">${w.item} (${w.kg} kg)</div></div>`).join("")}</div>
+        `;
+      } else if (id === "sayim") {
+        view.innerHTML = `
+          <div style="font-weight:700;font-size:16px;">⚖️ Depo Sayım & Güncelleme</div>
+          <div class="muted" style="margin-top:4px;">Gerçek depo miktarını girip tek tuşla eşitle.</div>
+          <div class="form">
+            ${state.stocks.map(s => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><span>${s.name}</span><input id="cnt_${s.id}" type="number" value="${s.kg}" style="width:110px;text-align:right;" /></div>`).join("")}
+            <button class="btn" onclick="saveCount()">Sayımı Uygula</button>
+          </div>
+        `;
+      } else if (id === "plan") {
+        view.innerHTML = `
+          <div style="font-weight:700;font-size:16px;">📅 Menü & Sipariş Planlayıcı</div>
+          <div class="form">
+            <div><label>Gün</label><select id="pDay"><option>Pazartesi</option><option>Salı</option><option>Çarşamba</option><option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option></select></div>
+            <div><label>Yemek Adı</label><input id="pMeal" type="text" placeholder="Örn: Kuzu Tandır" /></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><select id="pItem">${state.stocks.map(s => `<option>${s.name}</option>`).join("")}</select><input id="pKg" type="number" placeholder="İhtiyaç (kg)" /></div>
+            <button class="btn" onclick="addPlan()">Plana Ekle</button>
+          </div>
+          <div class="list">${state.plans.map(p => `<div class="item"><div><strong>${p.day} · ${p.meal}</strong><div class="muted">${p.item}</div></div><div style="color:var(--amber);font-weight:700;">${p.kg} kg</div></div>`).join("")}</div>
+        `;
+      } else if (id === "arsiv") {
+        view.innerHTML = `
+          <div style="font-weight:700;font-size:16px;">📁 Geçmiş Hareketler (${state.logs.length})</div>
+          <div class="list">
+            ${state.logs.slice().reverse().map(l => `
+              <div class="item">
+                <div><strong>${l.item}</strong><div class="muted">${l.date} · ${l.note || "-"}</div></div>
+                <div style="font-weight:700;color:${l.type==='in'?'var(--green)':'var(--red)'};">${l.type==='in'?'+':'-'}${l.kg} kg</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (id === "sistem") {
+        view.innerHTML = `
+          <div style="font-weight:700;font-size:16px;">⚙️ Sistem & Yedek</div>
+          <div class="form">
+            <div><label>Depo Toplam Kapasitesi (kg)</label><input id="sysCap" type="number" value="${state.capacity}" /></div>
+            <button class="btn" onclick="state.capacity=Number(document.getElementById('sysCap').value)||1610;saveState();toast('Kapasite kaydedildi');">Kapasiteyi Kaydet</button>
+            <button class="btn-ghost" onclick="exportBackup()">JSON Yedeği Kopyala</button>
+            <button class="btn-danger" onclick="if(confirm('Tüm veriler sıfırlansın mı?')){state=JSON.parse(JSON.stringify(defaultData));saveState();selectModule(0);toast('Demo verileri yüklendi');}">Verileri Sıfırla</button>
+          </div>
+        `;
+      }
+    }
+
+    function addEntry(type) {
+      const id = document.getElementById(type === "in" ? "inItem" : "outItem").value;
+      const kg = Number(document.getElementById(type === "in" ? "inKg" : "outKg").value);
+      const note = document.getElementById(type === "in" ? "inNote" : "outNote").value || (type === "in" ? "Mal kabul" : "Mutfak çıkışı");
+      if (!kg || kg <= 0) return toast("Geçerli bir kg değeri gir");
+      const s = state.stocks.find(x => x.id === id);
+      s.kg = Math.max(0, Number((s.kg + (type === "in" ? kg : -kg)).toFixed(1)));
+      state.logs.push({ date: nowStr(), type, item: s.name, kg, note });
+      saveState();
+      toast(`${s.name}: ${type === "in" ? "+" : "-"}${kg} kg işlendi`);
+      selectModule(0);
+    }
+
+    function addWaybill() {
+      const no = document.getElementById("wNo").value.trim();
+      const firm = document.getElementById("wFirm").value.trim() || "Genel Tedarik";
+      const item = document.getElementById("wItem").value;
+      const kg = Number(document.getElementById("wKg").value);
+      if (!no || !kg) return toast("No ve kg girin");
+      state.waybills.unshift({ no, firm, item, kg, date: new Date().toLocaleDateString("tr-TR") });
+      saveState(); toast("İrsaliye kaydedildi"); renderView("irsaliye");
+    }
+
+    function saveCount() {
+      state.stocks.forEach(s => {
+        const val = Number(document.getElementById("cnt_" + s.id).value);
+        if (!isNaN(val) && val >= 0) s.kg = val;
+      });
+      state.logs.push({ date: nowStr(), type: "in", item: "Sayım", kg: 0, note: "Depo sayımı eşitlendi" });
+      saveState(); toast("Sayım güncellendi"); selectModule(0);
+    }
+
+    function addPlan() {
+      const day = document.getElementById("pDay").value;
+      const meal = document.getElementById("pMeal").value.trim();
+      const item = document.getElementById("pItem").value;
+      const kg = Number(document.getElementById("pKg").value);
+      if (!meal || !kg) return toast("Yemek ve kg girin");
+      state.plans.unshift({ day, item, kg, meal });
+      saveState(); toast("Plana eklendi"); renderView("plan");
+    }
+
+    function exportBackup() {
+      navigator.clipboard?.writeText(JSON.stringify(state)).then(() => toast("Yedek panoya kopyalandı")).catch(() => toast("Kopyalanamadı"));
+    }
+
     beam.style.transform = "rotate(-90deg)";
+    renderView("panel");
   </script>
 </body>
 </html>
