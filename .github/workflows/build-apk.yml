@@ -26,12 +26,13 @@ jobs:
           mkdir -p www
           cp index.html www/index.html
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "Yemekhane Pro" "com.yemekhane.pro" --web-dir www
           npx cap add android
+          mkdir -p assets
+          if [ -f icon.png ]; then cp icon.png assets/icon.png; npx @capacitor/assets generate --android; fi
           npx cap sync android
 
-      - name: APK Derle (Debug)
         working-directory: android
         run: |
           chmod +x gradlew
