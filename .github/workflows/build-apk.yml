@@ -33,6 +33,7 @@ jobs:
       - name: Bağımlılıkları Yükle ve Web Derle
         run: |
           npm install --legacy-peer-deps
+          npm install react-is --legacy-peer-deps
           npm run build
 
       - name: Capacitor Android ve 3D İkon
