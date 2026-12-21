@@ -1,0 +1,6 @@
+{
+  "name": "Yemekhane Pro — Et Takip & Stok",
+  "description": "Batman Yemekhane için çevrimdışı çalışabilen, PWA/APK uyumlu profesyonel et takip, depo stok, irsaliye, sayım ve menü planlama uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
