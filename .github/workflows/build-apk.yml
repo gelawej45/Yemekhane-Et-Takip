@@ -1,52 +1,6 @@
-name: Build Android APK (Yemekhane Pro)
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main ]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Depoyu İndir
-        uses: actions/checkout@v4
-
-      - name: Node.js 22 Kur
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Java 21 Kur
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - name: Bağımlılıkları Yükle ve Web Derle
+      - name: ZIP Dosyasını Otomatik Aç
         run: |
-          npm ci || npm install
-          npm run build
-
-      - name: Capacitor Android ve 3D İkon
-        run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
-          if [ ! -d "android" ]; then npx cap add android; fi
-          mkdir -p assets
-          if [ -f "icon.png" ]; then
-            cp icon.png assets/icon.png
-            npx @capacitor/assets generate --android
+          if [ -f "proje.zip" ]; then
+            unzip -o proje.zip
+            rm -rf .aistudio public/assets/aistudio
           fi
-          npx cap sync android
-
-      - name: APK Derle (Debug)
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: APK Çıktısını Yükle
-        uses: actions/upload-artifact@v4
-        with:
-          name: YemekhanePro-Full-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
