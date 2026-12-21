@@ -32,12 +32,12 @@ jobs:
 
       - name: Bağımlılıkları Yükle ve Web Derle
         run: |
-          npm ci || npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Capacitor Android ve 3D İkon
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets --legacy-peer-deps
           if [ ! -d "android" ]; then npx cap add android; fi
           mkdir -p assets
           if [ -f "icon.png" ]; then
